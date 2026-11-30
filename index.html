@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Afeef – Atelier of Web Design &amp; Craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #0b0705;
+  --bg-mahogany: #140c08;
+  --panel: #1a100a;
+  --panel-elevated: #21150d;
+  --parchment: #f3ead8;
+  --parchment-muted: #b8a68a;
+  --gold-dark: #8f6819;
+  --gold-mid: #d4af37;
+  --gold-bright: #f5df96;
+  --bronze-border: #6b5026;
+  --crimson: #5e161d;
+  --crimson-bright: #8a202b;
+  --gold-leaf: linear-gradient(135deg, #9c7420 0%, #f5df96 32%, #d4af37 64%, #7d5912 100%);
+  --gold-sheen: linear-gradient(110deg, #b88928 0%, #f7e4a1 25%, #d4af37 50%, #f7e4a1 75%, #9c7420 100%);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 65% 35%, #1d120b 0%, var(--bg-mahogany) 48%, var(--bg-deep) 100%);
+  color: var(--parchment);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Baroque damask weave texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image:
+    radial-gradient(circle at 25px 25px, var(--gold-bright) 1.2px, transparent 1.5px),
+    radial-gradient(circle at 75px 75px, var(--gold-bright) 1.2px, transparent 1.5px),
+    linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.4) 49.5%, rgba(212, 175, 55, 0.4) 50.5%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(212, 175, 55, 0.4) 49.5%, rgba(212, 175, 55, 0.4) 50.5%, transparent 52%);
+  background-size: 100px 100px;
+}
+
+/* Chiaroscuro vignette framing */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.88);
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Burnished Gold Leaf Metallic Text */
+.gold-text {
+  background: var(--gold-sheen);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 9s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* Ambient Canvas & Candlelight Cursor */
+#net {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#cursor {
+  position: fixed;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(143, 104, 25, 0.05) 42%, transparent 70%);
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  mix-blend-mode: screen;
+}
+
+#dot {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  background: var(--gold-bright);
+  border: 1px solid var(--gold-dark);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-radius 0.25s ease, transform 0.25s ease;
+}
+
+#dot.big {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1.5px solid var(--gold-mid);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.35), inset 0 0 8px rgba(245, 223, 150, 0.25);
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+@media (hover: none) {
+  #dot, #cursor { display: none; }
+}
+
+/* Main Architectural Layout */
+.app {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Classical Gallery Sidebar */
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 22px;
+  background: linear-gradient(180deg, rgba(16, 10, 7, 0.94) 0%, rgba(22, 13, 9, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--bronze-border);
+  box-shadow: 6px 0 32px rgba(0, 0, 0, 0.65), inset -1px 0 0 rgba(245, 223, 150, 0.12);
+  position: relative;
+}
+
+.crest-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.crest-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-mid);
+  background: radial-gradient(circle at 35% 35%, var(--crimson-bright), var(--crimson) 75%);
+  display: grid;
+  place-items: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.role {
+  color: var(--parchment-muted);
+  font-style: italic;
+  font-size: 15px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(107, 80, 38, 0.55);
+  position: relative;
+}
+
+.role::after {
+  content: "❖";
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #130c08;
+  padding: 0 8px;
+  color: var(--gold-mid);
+  font-style: normal;
+  font-size: 12px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 10px 14px;
+  color: var(--parchment-muted);
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu button b {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-mid);
+  min-width: 26px;
+  opacity: 0.8;
+}
+
+.menu button:hover {
+  color: var(--parchment);
+  background: rgba(212, 175, 55, 0.06);
+  border-color: rgba(107, 80, 38, 0.5);
+}
+
+.menu button.active {
+  color: var(--gold-bright);
+  border-color: var(--gold-mid);
+  background: linear-gradient(90deg, rgba(94, 22, 29, 0.45) 0%, rgba(212, 175, 55, 0.1) 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 3px 0 0 var(--gold-bright);
+}
+
+.menu button.active b {
+  color: var(--gold-bright);
+  opacity: 1;
+}
+
+/* Wax Seal Status Emblem */
+.badge {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--bronze-border);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(94, 22, 29, 0.35), rgba(20, 12, 8, 0.8));
+  color: var(--parchment);
+  font-size: 14px;
+  font-style: italic;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(245, 223, 150, 0.15);
+  align-self: flex-start;
+}
+
+.badge i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-dark));
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+  animation: candlePulse 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes candlePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+/* Main Gallery Content Area */
+.main {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bronze-border) transparent;
+}
+
+.main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.main::-webkit-scrollbar-thumb {
+  background: var(--bronze-border);
+  border-radius: 3px;
+}
+
+.sec {
+  display: none;
+  min-height: 100%;
+  padding: clamp(28px, 5vw, 68px);
+  max-width: 1000px;
+  margin: auto;
+}
+
+.sec.active {
+  display: block;
+  animation: galleryReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes galleryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sec.hero.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.roman-folio {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.roman-folio::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, var(--gold-mid), transparent);
+}
+
+.sec-title {
+  font-size: clamp(30px, 4.6vw, 48px);
+  margin-bottom: 10px;
+  color: var(--parchment);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+}
+
+/* Baroque Ornamental Divider */
+.fleuron-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 18px;
+  max-width: 380px;
+  color: var(--gold-mid);
+  font-size: 15px;
+}
+
+.fleuron-divider::before,
+.fleuron-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze-border), var(--gold-mid));
+}
+
+.fleuron-divider::after {
+  background: linear-gradient(90deg, var(--gold-mid), var(--bronze-border), transparent);
+}
+
+.sec-sub {
+  color: var(--parchment-muted);
+  max-width: 580px;
+  margin: 0 0 32px;
+  font-size: 19px;
+}
+
+/* Hero Section */
+.hero h1 {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: clamp(34px, 5.8vw, 68px);
+  margin: 12px 0 16px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.typed {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(22px, 3vw, 31px);
+  min-height: 44px;
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.typed::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: var(--gold-mid);
+  margin-left: 6px;
+  vertical-align: -2px;
+  animation: quillBlink 1.1s steps(2) infinite;
+}
+
+@keyframes quillBlink {
+  50% { opacity: 0; }
+}
+
+.lead {
+  max-width: 580px;
+  color: var(--parchment-muted);
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.btns {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Classical Gilded & Crimson Velvet Buttons */
+.btn {
+  padding: 13px 30px;
+  border-radius: 3px;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #751b24 0%, var(--crimson) 100%);
+  border: 1px solid var(--gold-mid);
+  color: var(--gold-bright);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(245, 223, 150, 0.3);
+}
+
+.btn.primary:hover {
+  background: linear-gradient(180deg, #8e212c 0%, #6b1820 100%);
+  border-color: var(--gold-bright);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75), 0 0 18px rgba(212, 175, 55, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: rgba(26, 16, 10, 0.75);
+  border: 1px solid var(--bronze-border);
+  color: var(--parchment);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.btn.ghost:hover {
+  border-color: var(--gold-mid);
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* Classical Ledger Statistics */
+.stats {
+  display: flex;
+  gap: 44px;
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(107, 80, 38, 0.5);
+  flex-wrap: wrap;
+}
+
+.stats > div {
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold-mid);
+}
+
+.stats b {
+  font-family: 'Cinzel', serif;
+  font-size: 38px;
+  font-weight: 700;
+  display: block;
+  line-height: 1.05;
+}
+
+.stats span {
+  color: var(--parchment-muted);
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* Ornamental Baroque Frame Cards (.detail & .form) */
+.baroque-frame {
+  position: relative;
+  background: linear-gradient(160deg, var(--panel-elevated) 0%, var(--panel) 100%);
+  border: 1px solid var(--gold-mid);
+  border-radius: 4px;
+  padding: 32px;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 4px var(--panel),
+    inset 0 0 0 5px rgba(107, 80, 38, 0.65);
+  animation: galleryReveal 0.45s ease;
+}
+
+/* Corner Filigree Ornaments via SVG Data URIs */
+.baroque-frame::before,
+.baroque-frame::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L18 2 C12 4 8 8 6 14 C8 10 12 8 16 8 C11 11 9 15 8 20 C6 14 4 10 2 18 Z' fill='%23d4af37' opacity='0.85'/%3E%3Ccircle cx='11' cy='11' r='1.6' fill='%23f5df96'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.baroque-frame::before {
+  top: 7px;
+  left: 7px;
+}
+
+.baroque-frame::after {
+  bottom: 7px;
+  right: 7px;
+  transform: rotate(180deg);
+}
+
+/* Work Master-Detail Split View */
+.split {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 24px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--bronze-border);
+  border-radius: 4px;
+  padding: 16px 18px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(200px circle at var(--mx) var(--my), rgba(212, 175, 55, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.item:hover::before,
+.item.on::before {
+  opacity: 1;
+}
+
+.item:hover,
+.item.on {
+  border-color: var(--gold-bright);
+  background: linear-gradient(135deg, rgba(94, 22, 29, 0.32), var(--panel-elevated));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 3px 0 0 var(--gold-mid);
+}
+
+.item > * {
+  position: relative;
+  display: block;
+}
+
+.item b {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--parchment);
+  margin-bottom: 3px;
+}
+
+.item.on b {
+  color: var(--gold-bright);
+}
+
+.item small {
+  color: var(--parchment-muted);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.detail h3 {
+  font-size: 26px;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.detail p {
+  color: var(--parchment);
+  font-size: 19px;
+}
+
+.cs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+  padding: 18px 0;
+  border-top: 1px solid rgba(107, 80, 38, 0.45);
+  border-bottom: 1px solid rgba(107, 80, 38, 0.45);
+}
+
+.cs div {
+  border-left: 2px solid var(--gold-mid);
+  padding-left: 14px;
+  color: var(--parchment-muted);
+  font-size: 18px;
+}
+
+.cs b {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-bright);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tags span {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  margin: 0 8px 8px 0;
+  border-radius: 2px;
+  border: 1px solid var(--bronze-border);
+  background: rgba(14, 9, 6, 0.65);
+  color: var(--gold-bright);
+}
+
+.result {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: rgba(94, 22, 29, 0.45);
+  border: 1px solid var(--gold-mid);
+  border-radius: 3px;
+  color: var(--gold-bright);
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* Process Classical Stepper */
+.steps {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.step {
+  flex: 1 1 130px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--bronze-border);
+  border-radius: 4px;
+  padding: 15px 16px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  color: var(--parchment-muted);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.step b {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-mid);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-bottom: 3px;
+}
+
+.step:hover {
+  border-color: var(--gold-mid);
+  color: var(--parchment);
+}
+
+.step.on {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  background: linear-gradient(180deg, rgba(94, 22, 29, 0.42), var(--panel-elevated));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), inset 0 2px 0 var(--gold-bright);
+}
+
+.step.on b {
+  color: var(--gold-bright);
+}
+
+/* Expertise Gilded Bars */
+.skill {
+  margin: 24px 0;
+}
+
+.skill .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--parchment);
+}
+
+.skill .row span:last-child {
+  color: var(--gold-bright);
+  font-size: 15px;
+}
+
+.bar {
+  height: 11px;
+  border-radius: 2px;
+  background: #0d0805;
+  border: 1px solid var(--bronze-border);
+  padding: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold-leaf);
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+  transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Services Classical Accordions */
+.acc {
+  border: 1px solid var(--bronze-border);
+  border-radius: 4px;
+  background: var(--panel);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.acc:hover,
+.acc.open {
+  border-color: var(--gold-mid);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+.acc-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.acc-h h3 {
+  font-size: 19px;
+  flex: 1;
+  color: var(--parchment);
+  transition: color 0.3s;
+}
+
+.acc.open .acc-h h3 {
+  color: var(--gold-bright);
+}
+
+.chev {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--gold-mid);
+  border-bottom: 2px solid var(--gold-mid);
+  transform: rotate(45deg);
+  transition: transform 0.35s ease;
+}
+
+.acc.open .chev {
+  transform: rotate(-135deg);
+  border-color: var(--gold-bright);
+}
+
+.acc-b {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.acc.open .acc-b {
+  grid-template-rows: 1fr;
+}
+
+.acc-b > div {
+  overflow: hidden;
+}
+
+.acc-in {
+  padding: 0 22px 20px;
+  color: var(--parchment-muted);
+  font-size: 19px;
+  border-top: 1px solid rgba(107, 80, 38, 0.3);
+  padding-top: 14px;
+}
+
+/* Contact Ledger Form */
+.form {
+  max-width: 620px;
+}
+
+.form label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin: 0 0 8px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 3px;
+  background: rgba(14, 9, 6, 0.75);
+  border: 1px solid var(--bronze-border);
+  color: var(--parchment-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 16px;
+}
+
+.chip:hover {
+  border-color: var(--gold-mid);
+  color: var(--parchment);
+}
+
+.chip.on,
+.chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #751b24 0%, var(--crimson) 100%);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 3px;
+  border: 1px solid var(--bronze-border);
+  background: #0d0805;
+  color: var(--parchment);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: rgba(184, 166, 138, 0.55);
+  font-style: italic;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 12px rgba(212, 175, 55, 0.22);
+}
+
+.ok p {
+  color: var(--parchment-muted);
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 840px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .side {
+    order: 2;
+    flex-direction: row;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-right: 0;
+    border-top: 1px solid var(--bronze-border);
+  }
+  .crest-wrap, .role, .badge {
+    display: none;
+  }
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .menu button {
+    padding: 9px 12px;
+    white-space: nowrap;
+    flex: none;
+    font-size: 12px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .item {
+    flex: none;
+    min-width: 210px;
+  }
+  .baroque-frame {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<div id="cursor"></div>
+<div id="dot"></div>
+
+<div class="app">
+  <aside class="side">
+    <div class="crest-wrap">
+      <div class="crest-seal" aria-hidden="true">MA</div>
+      <button class="logo gold-text" data-go="0">Muhammad Afeef</button>
+    </div>
+    <div class="role">Web designer &amp; developer</div>
+    <nav class="menu" id="menu" aria-label="Portfolio sections"></nav>
+    <span class="badge"><i></i>Open for new projects</span>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- I. HOME -->
+    <section class="sec hero" data-name="Home">
+      <div class="roman-folio">Folio I &bull; The Atelier</div>
+      <h1>I build websites<br>people <span class="gold-text">enjoy using.</span></h1>
+      <div class="fleuron-divider">❧</div>
+      <div class="typed" id="typed"></div>
+      <p class="lead">I’m a freelance web designer and developer. I help small businesses get a fast, good-looking website.</p>
+      <div class="btns">
+        <button class="btn primary" data-go="1">See my work</button>
+        <button class="btn ghost" data-go="5">Start a project</button>
+      </div>
+      <div class="stats">
+        <div><b class="gold-text" data-count="5">0</b><span>Years of experience</span></div>
+        <div><b class="gold-text" data-count="40" data-plus>0</b><span>Websites launched</span></div>
+        <div><b class="gold-text" data-count="2">0</b><span>Days to reply</span></div>
+      </div>
+    </section>
+
+    <!-- II. WORK -->
+    <section class="sec" data-name="Work">
+      <div class="roman-folio">Folio II &bull; Curated Commissions</div>
+      <h2 class="sec-title">Selected <span class="gold-text">work</span></h2>
+      <div class="fleuron-divider">❧</div>
+      <p class="sec-sub">Choose a project from the list to see its details.</p>
+      <div class="split">
+        <div class="list" id="plist"></div>
+        <div class="detail baroque-frame" id="pdetail"></div>
+      </div>
+    </section>
+
+    <!-- III. PROCESS -->
+    <section class="sec" data-name="Process">
+      <div class="roman-folio">Folio III &bull; Method &amp; Discipline</div>
+      <h2 class="sec-title">How I <span class="gold-text">work</span></h2>
+      <div class="fleuron-divider">❧</div>
+      <p class="sec-sub">Hi, I’m Muhammad. I have five years of experience building websites for clients around the world.</p>
+      <div class="steps" id="steps"></div>
+      <div class="detail baroque-frame" id="sdetail"></div>
+    </section>
+
+    <!-- IV. EXPERTISE -->
+    <section class="sec" data-name="Expertise" id="skills">
+      <div class="roman-folio">Folio IV &bull; Mastery of Craft</div>
+      <h2 class="sec-title">My <span class="gold-text">expertise</span></h2>
+      <div class="fleuron-divider">❧</div>
+      <p class="sec-sub">The areas I focus on.</p>
+      <div class="skill"><div class="row"><span>Design</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="skill"><div class="row"><span>Front-end development</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill"><div class="row"><span>Performance</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div class="row"><span>Responsive layout</span><span>98%</span></div><div class="bar"><i data-w="98"></i></div></div>
+    </section>
+
+    <!-- V. SERVICES -->
+    <section class="sec" data-name="Services">
+      <div class="roman-folio">Folio V &bull; Offerings</div>
+      <h2 class="sec-title">My <span class="gold-text">services</span></h2>
+      <div class="fleuron-divider">❧</div>
+      <p class="sec-sub">Open a service to see what it covers.</p>
+      <div class="acc open"><button class="acc-h"><h3>Website design</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">A good-looking design built around your goals and your customers.</div></div></div></div>
+      <div class="acc"><button class="acc-h"><h3>Front-end development</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">Fast, responsive pages built with HTML, CSS, and JavaScript.</div></div></div></div>
+      <div class="acc"><button class="acc-h"><h3>Site care (updates and fixes)</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">Updates and fixes so your website stays fresh and working.</div></div></div></div>
+    </section>
+
+    <!-- VI. CONTACT -->
+    <section class="sec" data-name="Contact">
+      <div class="roman-folio">Folio VI &bull; Correspondence</div>
+      <h2 class="sec-title">Let’s work <span class="gold-text">together</span></h2>
+      <div class="fleuron-divider">❧</div>
+      <p class="sec-sub">Send me a message and I will reply within two working days.</p>
+      <div id="formWrap">
+        <form class="form baroque-frame" onsubmit="sendBrief(event)">
+          <label>I’m interested in</label>
+          <div class="chips" id="interest">
+            <button type="button" class="chip" aria-pressed="false">Website design</button>
+            <button type="button" class="chip" aria-pressed="false">Front-end development</button>
+            <button type="button" class="chip" aria-pressed="false">Site care</button>
+          </div>
+          <label for="when">Timeline</label>
+          <select id="when">
+            <option>Flexible</option>
+            <option>Within 1 month</option>
+            <option>1 to 3 months</option>
+          </select>
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <textarea id="message" rows="4" placeholder="Your message" required></textarea>
+          <button class="btn primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const secs = [...document.querySelectorAll('.sec')];
+const menu = document.getElementById('menu');
+const main = document.getElementById('main');
+const romans = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+let cur = -1;
+let counted = false;
+
+// Build Classical Roman Numeral Navigation
+secs.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = '<b>' + romans[i] + '.</b>' + s.dataset.name;
+  b.onclick = () => go(i);
+  menu.appendChild(b);
+});
+
+function go(i) {
+  i = (i + secs.length) % secs.length;
+  if (i === cur) return;
+  cur = i;
+  secs.forEach((s, k) => s.classList.toggle('active', k === i));
+  [...menu.children].forEach((b, k) => b.classList.toggle('active', k === i));
+  main.scrollTop = 0;
+
+  setTimeout(() => {
+    secs[i].querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+  }, 280);
+
+  if (i === 0 && !counted) {
+    counted = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count;
+      const plus = el.hasAttribute('data-plus');
+      let n = 0;
+      const t = setInterval(() => {
+        n++;
+        el.textContent = n + (n === to && plus ? '+' : '');
+        if (n >= to) clearInterval(t);
+      }, Math.max(30, 1200 / to));
+    });
+  }
+}
+
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+
+addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(cur - 1);
+});
+
+// Projects: Master-Detail Showcase
+const projects = [
+  {
+    n: 'Brew&Co Online Shop',
+    t: 'E-commerce',
+    d: 'A coffee shop website with a simple checkout.',
+    c: 'Make ordering quick for first-time customers.',
+    a: 'Clear product pages and a short, simple checkout.',
+    tags: ['HTML', 'CSS', 'JavaScript']
+  },
+  {
+    n: 'Lumen Photography',
+    t: 'Portfolio',
+    d: 'A portfolio website with big galleries and a booking form.',
+    c: 'Show large images without slowing the site.',
+    a: 'Responsive galleries with an easy booking form.',
+    tags: ['Design', 'Responsive layout']
+  },
+  {
+    n: 'FitTrack Landing Page',
+    t: 'Landing page',
+    d: 'A launch page that doubled sign-ups in one month.',
+    c: 'Turn launch visitors into sign-ups.',
+    a: 'A focused layout with fast load time and one clear call to action.',
+    tags: ['UI design', 'Performance'],
+    r: '2× sign-ups in 30 days'
+  }
+];
+
+const plist = document.getElementById('plist');
+const pdetail = document.getElementById('pdetail');
+
+projects.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'item';
+  b.innerHTML = '<b>' + p.n + '</b><small>' + p.t + '</small>';
+  b.onclick = () => showProject(i);
+  b.addEventListener('mousemove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', e.clientX - r.left + 'px');
+    b.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
+  plist.appendChild(b);
+});
+
+function showProject(i) {
+  const p = projects[i];
+  [...plist.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  pdetail.style.animation = 'none';
+  pdetail.offsetWidth;
+  pdetail.style.animation = '';
+  pdetail.innerHTML =
+    '<h3>' + p.n + '</h3>' +
+    '<p>' + p.d + '</p>' +
+    '<div class="cs">' +
+      '<div><b>Challenge</b>' + p.c + '</div>' +
+      '<div><b>Approach</b>' + p.a + '</div>' +
+    '</div>' +
+    '<div class="tags">' + p.tags.map(t => '<span>' + t + '</span>').join('') + '</div>' +
+    (p.r ? '<div class="result">✦ ' + p.r + '</div>' : '');
+}
+showProject(0);
+
+// Process Stepper with Roman Numerals
+const steps = [
+  ['Discover', 'We talk about your goals, your customers and what the website needs to do.'],
+  ['Design', 'I design the look and layout so the website is clear and easy to use.'],
+  ['Build', 'I build the website to be fast and to work well on every screen size.'],
+  ['Launch', 'I launch the website, check everything, and stay available for updates and fixes.']
+];
+
+const stEl = document.getElementById('steps');
+const sd = document.getElementById('sdetail');
+
+steps.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'step';
+  b.innerHTML = '<b>Stage ' + romans[i] + '</b>' + s[0];
+  b.onclick = () => showStep(i);
+  stEl.appendChild(b);
+});
+
+function showStep(i) {
+  [...stEl.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  sd.style.animation = 'none';
+  sd.offsetWidth;
+  sd.style.animation = '';
+  sd.innerHTML = '<h3>' + romans[i] + '. ' + steps[i][0] + '</h3><p>' + steps[i][1] + '</p>';
+}
+showStep(0);
+
+// Accordions
+document.querySelectorAll('.acc-h').forEach(h => h.addEventListener('click', () => {
+  const a = h.parentElement;
+  const was = a.classList.contains('open');
+  a.parentElement.querySelectorAll('.acc.open').forEach(x => x.classList.remove('open'));
+  if (!was) a.classList.add('open');
+}));
+
+// Contact Brief Form
+document.getElementById('interest').addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+});
+
+function sendBrief(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.replace(/[<>&]/g, '');
+  const picks = [...document.querySelectorAll('#interest [aria-pressed=true]')].map(c => c.textContent);
+  document.getElementById('formWrap').innerHTML =
+    '<div class="form baroque-frame ok" role="status">' +
+      '<h3 class="gold-text" style="font-size:28px;margin-bottom:10px">Thank you, ' + name + '.</h3>' +
+      '<p>Your correspondence has been duly recorded.</p>' +
+      '<p><strong style="color:var(--gold-bright)">Interested in:</strong> ' + (picks.join(', ') || 'Not specified') + '</p>' +
+      '<p><strong style="color:var(--gold-bright)">Timeline:</strong> ' + document.getElementById('when').value + '</p>' +
+      '<p style="font-style:italic;margin-top:14px">I will reply within two working days.</p>' +
+    '</div>';
+}
+
+// Candlelight Spotlight & Gilded Diamond Reticle Cursor
+const dot = document.getElementById('dot');
+const glow = document.getElementById('cursor');
+let mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+
+addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  dot.style.left = glow.style.left = e.clientX + 'px';
+  dot.style.top = glow.style.top = e.clientY + 'px';
+});
+
+document.addEventListener('mouseover', e => {
+  dot.classList.toggle('big', !!e.target.closest('button, .acc, select, input, textarea'));
+});
+
+// Floating Gold-Leaf Dust Motes & Candlelight Embers (Chiaroscuro Canvas)
+const cv = document.getElementById('net');
+const ctx = cv.getContext('2d');
+let W, H, motes = [];
+const goldTones = [
+  'rgba(245, 223, 150, ',
+  'rgba(212, 175, 55, ',
+  'rgba(184, 137, 40, '
+];
+
+function resize() {
+  W = cv.width = innerWidth;
+  H = cv.height = innerHeight;
+  const count = Math.min(75, Math.floor((W * H) / 18000));
+  motes = Array.from({ length: count }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 0.8 + Math.random() * 2.1,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: -0.15 - Math.random() * 0.35, // gently rising like warm candle air
+    phase: Math.random() * Math.PI * 2,
+    tone: goldTones[Math.random() * goldTones.length | 0]
+  }));
+}
+resize();
+addEventListener('resize', resize);
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const m of motes) {
+    m.phase += 0.018;
+    m.x += m.vx + Math.sin(m.phase) * 0.18;
+    m.y += m.vy;
+
+    if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+    if (m.x < -10) m.x = W + 10;
+    if (m.x > W + 10) m.x = -10;
+
+    // Gentle air current reaction near candlelight cursor
+    const dx = m.x - mouse.x;
+    const dy = m.y - mouse.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 160 && dist > 0) {
+      m.x += (dx / dist) * 0.65;
+      m.y += (dy / dist) * 0.65;
+    }
+
+    const alpha = 0.22 + ((Math.sin(m.phase * 1.4) + 1) * 0.28);
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = m.tone + alpha.toFixed(2) + ')';
+    ctx.shadowColor = 'rgba(245, 223, 150, 0.45)';
+    ctx.shadowBlur = 8;
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Classical Typewriter Subtitle
+const words = ['Website design', 'Front-end development', 'Fast, friendly sites', 'Site care and fixes'];
+let wi = 0, ci = 0, del = false;
+const typed = document.getElementById('typed');
+
+(function type() {
+  const w = words[wi];
+  typed.textContent = w.slice(0, del ? ci-- : ci++);
+  let t = del ? 35 : 80;
+  if (!del && ci > w.length) {
+    del = true;
+    t = 1500;
+  } else if (del && ci < 0) {
+    del = false;
+    ci = 0;
+    wi = (wi + 1) % words.length;
+    t = 350;
+  }
+  setTimeout(type, t);
+})();
+
+go(0);
+</script>
+</body>
+</html>
